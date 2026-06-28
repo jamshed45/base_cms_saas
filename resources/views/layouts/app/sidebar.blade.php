@@ -17,7 +17,7 @@
                     </flux:sidebar.item>
                 </flux:sidebar.group>
 
-                @canany(['dashboard.view', 'users.view', 'roles.manage', 'settings.manage'])
+                @canany(['dashboard.view', 'users.view', 'products.view', 'roles.manage', 'settings.manage'])
                 <flux:sidebar.group :heading="__('Administration')" class="grid">
 
                     @can('dashboard.view')
@@ -39,6 +39,17 @@
                         wire:navigate
                     >
                         {{ __('Users') }}
+                    </flux:sidebar.item>
+                    @endcan
+
+                    @can('products.view')
+                    <flux:sidebar.item
+                        icon="shopping-bag"
+                        :href="route('admin.products.index')"
+                        :current="request()->routeIs('admin.products*')"
+                        wire:navigate
+                    >
+                        {{ __('Products') }}
                     </flux:sidebar.item>
                     @endcan
 

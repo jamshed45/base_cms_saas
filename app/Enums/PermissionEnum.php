@@ -11,17 +11,25 @@ enum PermissionEnum: string
     case UsersDelete = 'users.delete';
     case RolesManage = 'roles.manage';
     case SettingsManage = 'settings.manage';
+    case ProductsView   = 'products.view';
+    case ProductsCreate = 'products.create';
+    case ProductsEdit   = 'products.edit';
+    case ProductsDelete = 'products.delete';
 
     public function label(): string
     {
         return match ($this) {
             self::DashboardView => 'View Dashboard',
-            self::UsersView => 'View Users',
-            self::UsersCreate => 'Create Users',
-            self::UsersEdit => 'Edit Users',
-            self::UsersDelete => 'Delete Users',
-            self::RolesManage => 'Manage Roles & Permissions',
+            self::UsersView     => 'View Users',
+            self::UsersCreate   => 'Create Users',
+            self::UsersEdit     => 'Edit Users',
+            self::UsersDelete   => 'Delete Users',
+            self::RolesManage   => 'Manage Roles & Permissions',
             self::SettingsManage => 'Manage Settings',
+            self::ProductsView   => 'View Products',
+            self::ProductsCreate => 'Create Products',
+            self::ProductsEdit   => 'Edit Products',
+            self::ProductsDelete => 'Delete Products',
         };
     }
 
@@ -39,6 +47,9 @@ enum PermissionEnum: string
             self::UsersView->value,
             self::UsersCreate->value,
             self::UsersEdit->value,
+            self::ProductsView->value,
+            self::ProductsCreate->value,
+            self::ProductsEdit->value,
         ];
     }
 
